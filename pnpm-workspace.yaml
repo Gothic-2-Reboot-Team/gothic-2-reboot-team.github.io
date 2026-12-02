@@ -3,3 +3,8 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
   vue-demi: true
+
+overrides:
+  '@mapbox/node-pre-gyp@2.0.3>tar': ^8.0.2
+  'readdir-glob@3.0.0>minimatch': ^11.0.8
+  unimport: 4.1.1

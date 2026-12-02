@@ -10,7 +10,6 @@ export default defineNuxtConfig({
     locales: loadLocales(),
     strategy: 'prefix',
     defaultLocale: 'pl',
-    vueI18n: './i18n/i18n.config.ts',
     detectBrowserLanguage: false,
   },
   vite: {
