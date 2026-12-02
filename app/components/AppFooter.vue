@@ -1,12 +1,14 @@
 <template>
-  <UFooter>
-    <template #left>
-      <p class="text-gray-400">Copyright © G2R Team 2021-{{ currentYear }}</p>
-    </template>
-    <template #right>
+  <footer>
+    <div
+      class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-6 py-6 sm:flex-row sm:justify-between"
+    >
+      <p class="text-muted-foreground text-center">
+        Copyright © G2R Team 2021-{{ currentYear }}
+      </p>
       <LanguageSwitcher />
-    </template>
-  </UFooter>
+    </div>
+  </footer>
 </template>
 
 <script setup lang="ts">

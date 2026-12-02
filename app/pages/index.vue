@@ -1,5 +1,5 @@
 <template>
-  <UContainer />
+  <div />
 </template>
 
 <script setup lang="ts">

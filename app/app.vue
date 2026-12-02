@@ -1,7 +1,9 @@
 <template>
-  <UApp class="h-dvh flex flex-col">
-    <UMain class="flex-1 flex flex-col overflow-hidden">
-      <UContainer class="flex-1 flex flex-col overflow-hidden">
+  <div class="flex min-h-dvh flex-col lg:h-dvh">
+    <main class="flex flex-1 flex-col lg:min-h-0 lg:overflow-hidden">
+      <div
+        class="mx-auto flex w-full max-w-7xl flex-1 flex-col lg:overflow-hidden"
+      >
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden lg:gap-16">
           <div
             class="w-full lg:w-1/2 flex items-center justify-center lg:justify-end p-6 lg:p-0 overflow-y-auto"
@@ -24,17 +26,25 @@
                 <h1 class="text-3xl lg:text-4xl font-medium mb-2">
                   {{ t('home.header') }}
                 </h1>
-                <h3 class="text-lg lg:text-xl text-gray-400">
+                <p class="text-muted-foreground text-lg lg:text-xl">
                   {{ t('home.description') }}
-                </h3>
+                </p>
 
-                <div class="flex justify-center lg:justify-start mt-4">
-                  <UNavigationMenu :items="items">
-                    <template #item="{ item }">
-                      {{ translate(item.label ?? '', item.label ?? '') }}
-                    </template>
-                  </UNavigationMenu>
-                </div>
+                <nav class="mt-4 flex justify-center lg:justify-start">
+                  <ButtonGroup>
+                    <Button
+                      v-for="item in items"
+                      :key="item.to"
+                      as-child
+                      variant="outline"
+                      class="min-h-11 px-2 text-sm aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground sm:px-3"
+                    >
+                      <NuxtLink :to="item.to">
+                        {{ translate(item.label, item.label) }}
+                      </NuxtLink>
+                    </Button>
+                  </ButtonGroup>
+                </nav>
               </div>
             </div>
           </div>
@@ -45,35 +55,32 @@
             <NuxtPage />
           </div>
         </div>
-      </UContainer>
-    </UMain>
+      </div>
+    </main>
 
     <AppFooter />
-  </UApp>
+  </div>
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui';
+import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
 
-const route = useRoute();
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-const items = computed<NavigationMenuItem[]>(() => [
+const items = computed(() => [
   {
     label: 'navigation.home',
     to: localePath('/'),
-    active: route.path === localePath('/'),
   },
   {
     label: 'navigation.about',
     to: localePath('/about'),
-    active: route.path === localePath('/about'),
   },
   {
     label: 'FAQ',
     to: localePath('/faq'),
-    active: route.path === localePath('/faq'),
   },
 ]);
 
@@ -85,10 +92,3 @@ useHead({
   title: `GOTHIC 2 Reboot`,
 });
 </script>
-
-<style lang="css">
-body {
-  font-size: 1rem;
-  font-family: monospace;
-}
-</style>
